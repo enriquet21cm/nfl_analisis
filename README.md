@@ -51,6 +51,10 @@ Corredores con al menos 100 acarreos en dos temporadas seguidas. La correlación
 
 Consultas: [03_jugadores.sql](consultas/03_jugadores.sql) y [correlacion.py](correlacion.py)
 
+## Cómo lo hice
+
+Es mi primer proyecto con SQL. Aprendí con Claude Code como tutor: escribí las consultas de los ejercicios, y Claude me ayudó a corregirlas y a dejarlas limpias. La carga de datos, los scripts de apoyo y buena parte de la redacción de este README y de las conclusiones también los hice con su ayuda.
+
 ## Datos
 
 Fuente: [nflverse-data](https://github.com/nflverse/nflverse-data) (calendario, jugada por jugada y estadísticas por temporada), temporadas 2010 a 2025.
@@ -121,6 +125,8 @@ python descargar.py     # unos 320 MB en datos/
 python cargar.py        # crea nfl.db
 python verificar.py     # comprobaciones de calidad
 python consultar.py consultas/01_ventaja_local.sql
+python consultar.py consultas/02_cuarta_oportunidad.sql
+python consultar.py consultas/03_jugadores.sql
 python graficas/01_ventaja_local.py
 python graficas/02_cuarta_oportunidad.py
 python correlacion.py

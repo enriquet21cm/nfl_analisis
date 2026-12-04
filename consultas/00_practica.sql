@@ -38,5 +38,5 @@ ORDER BY temporada DESC;
 --    Muestra también una columna con la diferencia (puedes restar dentro del SELECT y usar AS para nombrarla).
 SELECT temporada, local, visitante, puntos_local, puntos_visitante, puntos_local - puntos_visitante AS dif
 FROM partidos
-WHERE temporada = 2025 AND dif >= 20
+WHERE temporada = 2025 AND puntos_local - puntos_visitante >= 20
 ORDER BY dif DESC;

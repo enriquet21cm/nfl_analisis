@@ -1,5 +1,5 @@
-# LECCIÓN 5: convertir una consulta en gráfica
-# Corre este archivo con:   python graficas/01_ventaja_local.py
+# Gráfica de la pregunta 2: ¿se la juegan más en 4ª oportunidad?
+# Correr con:   python graficas/02_cuarta_oportunidad.py
 import sqlite3
 from pathlib import Path
 
@@ -10,7 +10,7 @@ base = sqlite3.connect(aqui.parent.parent / "nfl.db")
 
 # 1) LA CONSULTA: dos columnas. La primera va abajo (eje x), la segunda arriba (eje y).
 consulta = """
-SELECT p.temporada, ROUND(100*AVG(j.tipo_jugada IN('pass','run')), 2) AS pct_4jugada 
+SELECT p.temporada, ROUND(100 * AVG(CASE WHEN j.tipo_jugada IN ('pass', 'run') THEN 1.0 ELSE 0 END), 2) AS pct_se_la_juegan
 FROM jugadas AS j
 JOIN partidos AS p ON j.partido_id = p.partido_id
 WHERE j.oportunidad = 4 AND j.tipo_jugada IN ('pass','run','punt','field_goal') AND p.tipo = 'REG'

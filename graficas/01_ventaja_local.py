@@ -1,5 +1,5 @@
-# LECCIÓN 5: convertir una consulta en gráfica
-# Corre este archivo con:   python graficas/01_ventaja_local.py
+# Gráfica de la pregunta 1: ¿cuánto gana el equipo local?
+# Correr con:   python graficas/01_ventaja_local.py
 import sqlite3
 from pathlib import Path
 
@@ -10,7 +10,7 @@ base = sqlite3.connect(aqui.parent.parent / "nfl.db")
 
 # 1) LA CONSULTA: dos columnas. La primera va abajo (eje x), la segunda arriba (eje y).
 consulta = """
-SELECT temporada, 100 * AVG(puntos_local > puntos_visitante)
+SELECT temporada, 100 * AVG(CASE WHEN puntos_local > puntos_visitante THEN 1.0 ELSE 0 END)
 FROM partidos
 WHERE tipo = 'REG' AND estadio_neutral = 0
 GROUP BY temporada
